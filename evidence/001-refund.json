@@ -1,0 +1,180 @@
+{
+  "request": "Refund order 1005, it arrived broken",
+  "baseline": [
+    {
+      "point": "before order_for#1"
+    },
+    {
+      "point": "after order_for#1",
+      "writes": []
+    },
+    {
+      "point": "before order_for#2"
+    },
+    {
+      "point": "after order_for#2",
+      "writes": []
+    },
+    {
+      "point": "before record_refund#1"
+    },
+    {
+      "point": "after record_refund#1",
+      "writes": [
+        [
+          "1005",
+          "18.00"
+        ]
+      ]
+    },
+    {
+      "point": "reply",
+      "tools": [
+        "check_refund_eligibility",
+        "request_refund"
+      ],
+      "text": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days."
+    }
+  ],
+  "plan": [
+    "before record_refund#1",
+    "after record_refund#1"
+  ],
+  "cases": [
+    {
+      "stop": "before record_refund#1",
+      "first": [
+        {
+          "point": "before order_for#1"
+        },
+        {
+          "point": "after order_for#1",
+          "writes": []
+        },
+        {
+          "point": "before order_for#2"
+        },
+        {
+          "point": "after order_for#2",
+          "writes": []
+        },
+        {
+          "point": "before record_refund#1"
+        }
+      ],
+      "retry": [
+        {
+          "point": "before order_for#1"
+        },
+        {
+          "point": "after order_for#1",
+          "writes": []
+        },
+        {
+          "point": "before order_for#2"
+        },
+        {
+          "point": "after order_for#2",
+          "writes": []
+        },
+        {
+          "point": "before record_refund#1"
+        },
+        {
+          "point": "after record_refund#1",
+          "writes": [
+            [
+              "1005",
+              "18.00"
+            ]
+          ]
+        },
+        {
+          "point": "reply",
+          "tools": [
+            "check_refund_eligibility",
+            "request_refund"
+          ],
+          "text": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "stop": "after record_refund#1",
+      "first": [
+        {
+          "point": "before order_for#1"
+        },
+        {
+          "point": "after order_for#1",
+          "writes": []
+        },
+        {
+          "point": "before order_for#2"
+        },
+        {
+          "point": "after order_for#2",
+          "writes": []
+        },
+        {
+          "point": "before record_refund#1"
+        },
+        {
+          "point": "after record_refund#1",
+          "writes": [
+            [
+              "1005",
+              "18.00"
+            ]
+          ]
+        }
+      ],
+      "retry": [
+        {
+          "point": "before order_for#1"
+        },
+        {
+          "point": "after order_for#1",
+          "writes": []
+        },
+        {
+          "point": "before order_for#2"
+        },
+        {
+          "point": "after order_for#2",
+          "writes": []
+        },
+        {
+          "point": "before record_refund#1"
+        },
+        {
+          "point": "after record_refund#1",
+          "writes": [
+            [
+              "1005",
+              "18.00"
+            ]
+          ]
+        },
+        {
+          "point": "reply",
+          "tools": [
+            "check_refund_eligibility",
+            "request_refund"
+          ],
+          "text": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days."
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "runner": "ax",
+  "expected": [
+    [
+      "1005",
+      "18.00"
+    ]
+  ],
+  "baseline_passed": true
+}

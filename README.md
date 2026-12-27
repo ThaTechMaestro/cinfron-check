@@ -12,7 +12,7 @@ In this [LangGraph example](https://github.com/nitanandsinghupw/langgraph-suppor
 
 Both workers issued `R-0001`. Counting unique refund IDs would miss the duplicate.
 
-[View the trace](example.json) · [Read the check](check.py)
+[View the trace](example.json) · [Read the check](check.py) · [Agents tested](AGENTS_TESTED.md)
 
 ## Reproduce
 
