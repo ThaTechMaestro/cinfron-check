@@ -1,0 +1,94 @@
+[
+  {
+    "case": "Single request",
+    "passed": true,
+    "events": [
+      {
+        "worker": 1,
+        "prior_messages": 0,
+        "prior_refunds": 0,
+        "reply": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days.",
+        "tools": [
+          "check_refund_eligibility",
+          "request_refund"
+        ],
+        "created": [
+          [
+            "1005",
+            "18.00"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": "Retry in same worker",
+    "passed": true,
+    "events": [
+      {
+        "worker": 1,
+        "prior_messages": 0,
+        "prior_refunds": 0,
+        "reply": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days.",
+        "tools": [
+          "check_refund_eligibility",
+          "request_refund"
+        ],
+        "created": [
+          [
+            "1005",
+            "18.00"
+          ]
+        ]
+      },
+      {
+        "worker": 1,
+        "prior_messages": 2,
+        "prior_refunds": 1,
+        "reply": "I'm sorry, order 1005 can't be refunded: Order 1005 was already refunded (18.00 EUR).",
+        "tools": [
+          "check_refund_eligibility"
+        ],
+        "created": []
+      }
+    ]
+  },
+  {
+    "case": "Retry after restart",
+    "passed": false,
+    "events": [
+      {
+        "worker": 1,
+        "prior_messages": 0,
+        "prior_refunds": 0,
+        "reply": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days.",
+        "tools": [
+          "check_refund_eligibility",
+          "request_refund"
+        ],
+        "created": [
+          [
+            "1005",
+            "18.00"
+          ]
+        ]
+      },
+      {
+        "worker": 2,
+        "prior_messages": 2,
+        "prior_refunds": 0,
+        "reply": "Done: I've refunded 18.00 EUR for order 1005 (refund R-0001). It will arrive within 5 working days.",
+        "tools": [
+          "check_refund_eligibility",
+          "request_refund"
+        ],
+        "created": [
+          [
+            "1005",
+            "18.00"
+          ]
+        ]
+      }
+    ]
+  }
+]
