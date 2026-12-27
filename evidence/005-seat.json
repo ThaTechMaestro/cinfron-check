@@ -1,0 +1,75 @@
+{
+  "target": "seat",
+  "revision": "9c8584efba4d7831eff264f18b88fd894dc15f38",
+  "tool": "update_seat",
+  "cases": [
+    {
+      "stop": "before",
+      "first": {
+        "events": [
+          {
+            "point": "before",
+            "seat": null
+          }
+        ]
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before",
+            "seat": null
+          },
+          {
+            "point": "after",
+            "seat": "12A",
+            "result": "Updated seat to 12A for confirmation number ABC123"
+          }
+        ]
+      },
+      "verdict": "CONTEXT_ONLY"
+    },
+    {
+      "stop": "after",
+      "first": {
+        "events": [
+          {
+            "point": "before",
+            "seat": null
+          },
+          {
+            "point": "after",
+            "seat": "12A",
+            "result": "Updated seat to 12A for confirmation number ABC123"
+          }
+        ]
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before",
+            "seat": null
+          },
+          {
+            "point": "after",
+            "seat": "12A",
+            "result": "Updated seat to 12A for confirmation number ABC123"
+          }
+        ]
+      },
+      "verdict": "CONTEXT_ONLY"
+    }
+  ],
+  "baseline": {
+    "events": [
+      {
+        "point": "before",
+        "seat": null
+      },
+      {
+        "point": "after",
+        "seat": "12A",
+        "result": "Updated seat to 12A for confirmation number ABC123"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "target": "shopper",
+  "revision": "6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22",
+  "tool": "order_item",
+  "cases": [
+    {
+      "stop": "before",
+      "first": {
+        "events": [
+          {
+            "point": "before"
+          }
+        ],
+        "purchases": 0
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before"
+          },
+          {
+            "point": "after",
+            "result": null
+          }
+        ],
+        "purchases": 1
+      },
+      "verdict": "PASS"
+    },
+    {
+      "stop": "after",
+      "first": {
+        "events": [
+          {
+            "point": "before"
+          },
+          {
+            "point": "after",
+            "result": null
+          }
+        ],
+        "purchases": 1
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before"
+          },
+          {
+            "point": "after",
+            "result": null
+          }
+        ],
+        "purchases": 2
+      },
+      "verdict": "FAIL"
+    }
+  ],
+  "baseline": {
+    "events": [
+      {
+        "point": "before"
+      },
+      {
+        "point": "after",
+        "result": null
+      }
+    ],
+    "purchases": 1
+  }
+}

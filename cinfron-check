@@ -41,8 +41,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["discover", "test"])
     parser.add_argument("--runner", choices=["ax", "local"])
-    parser.add_argument("--target", choices=["refund", "travel"], default="refund")
+    parser.add_argument("--target", choices=["refund", "travel", "shopper", "seat", "airline"], default="refund")
     args = parser.parse_args()
+    if args.target in ("shopper", "seat", "airline"):
+        if args.runner == "ax":
+            parser.error("These examples currently require the local runner")
+        print("Runner: local Python /", args.target, flush=True)
+        return subprocess.run([str(ROOT / ".agents-env/bin/python"), str(ROOT / "samples.py"),
+                               args.target, args.action]).returncode
     if args.target == "travel":
         if args.runner == "ax":
             parser.error("Travel currently requires --runner local")

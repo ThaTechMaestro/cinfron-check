@@ -6,3 +6,6 @@ discovery.json
 outcomes.json
 travel-test.json
 travel-discover.json
+
+.agents-env/
+*-result.json
