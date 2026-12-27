@@ -2,3 +2,7 @@ target/
 .venv/
 report.json
 __pycache__/
+discovery.json
+outcomes.json
+travel-test.json
+travel-discover.json

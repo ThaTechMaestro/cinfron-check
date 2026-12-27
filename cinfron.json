@@ -1,0 +1,6 @@
+{
+  "runner": "ax",
+  "order": "1005",
+  "amount_eur": "18.00",
+  "expected_entries": 1
+}

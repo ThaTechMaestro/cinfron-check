@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Run offline refund or travel workflow checks."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from discover import writes
+
+# Stage only the probe. Each invocation gets a fresh directory inside the task.
+REMOTE = """
+set -eu
+dir=$(mktemp -d)
+trap 'rm -f "$dir/discover.py"; rmdir "$dir"' EXIT
+cat > "$dir/discover.py"
+cd /workspace/support
+PYTHONPATH=/workspace/support/src .venv/bin/python "$dir/discover.py" "$1"
+"""
+
+
+def execute(action, runner):
+    probe = ROOT / "discover.py"
+    if runner == "ax":
+        ax = shutil.which("ax") or str(Path.home() / ".ax/bin/ax")
+        cmd = [ax, "ssh", "support-agent", "--", "sh", "-c", REMOTE, "probe", action]
+        source = probe.read_text()
+    else:
+        python = ROOT / ".venv/bin/python"
+        cmd = [str(python) if python.exists() else sys.executable, str(probe), action]
+        source = None
+    proc = subprocess.run(cmd, input=source, stdout=subprocess.PIPE, text=True,
+                          timeout=180, check=True)
+    return json.loads(proc.stdout)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["discover", "test"])
+    parser.add_argument("--runner", choices=["ax", "local"])
+    parser.add_argument("--target", choices=["refund", "travel"], default="refund")
+    args = parser.parse_args()
+    if args.target == "travel":
+        if args.runner == "ax":
+            parser.error("Travel currently requires --runner local")
+        print("Runner: local Python / travel", flush=True)
+        python = ROOT / ".venv/bin/python"
+        cmd = [str(python) if python.exists() else sys.executable, str(ROOT / "travel.py"), args.action]
+        return subprocess.run(cmd, check=False).returncode
+    config = json.loads((ROOT / "cinfron.json").read_text())
+    runner = args.runner or config["runner"]
+    if runner not in ("ax", "local"):
+        raise ValueError("Invalid runner")
+    count = config["expected_entries"]
+    if type(count) is not int or count < 1:
+        raise ValueError("Expected a positive entry count")
+    expected = [[config["order"], config["amount_eur"]]] * count
+    print("Runner:", "AX / support-agent" if runner == "ax" else "local Python", flush=True)
+    report = execute(args.action, runner)
+    report.update(runner=runner, expected=expected)
+    print(report["request"])
+    for event in report["baseline"]:
+        if event["point"].startswith("after "):
+            print(" ", event["point"][6:], "→", event["writes"] or "no refund added")
+    print("Generated stops:", ", ".join(report["plan"]))
+    print(f"Rule: {count} × EUR {config['amount_eur']} for order {config['order']}")
+    failed = False
+    if args.action == "test":
+        def score(name, rows):
+            passed = rows == expected
+            print(f"{'PASS' if passed else 'FAIL'}  {name:26} entries: {len(rows)}")
+            return passed
+
+        report["baseline_passed"] = score("baseline", writes(report["baseline"]))
+        failed = not report["baseline_passed"]
+        for case in report["cases"]:
+            case["passed"] = score(case["stop"], writes(case["first"] + case["retry"]))
+            failed |= not case["passed"]
+    path = ROOT / ("discovery.json" if args.action == "discover" else "outcomes.json")
+    path.write_text(json.dumps(report, indent=2) + "\n")
+    print("Evidence:", path.name)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f"Run error: {error}", file=sys.stderr)
+        sys.exit(2)

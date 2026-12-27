@@ -1,0 +1,161 @@
+{
+  "revision": "23961cff61a42b52525f3b20b4094d8d2fba1744",
+  "request": "Book hotel 42.",
+  "baseline": {
+    "events": [
+      {
+        "point": "before commit"
+      },
+      {
+        "point": "after commit"
+      },
+      {
+        "point": "reply",
+        "text": "Hotel 42 successfully booked."
+      }
+    ],
+    "state": [
+      [
+        42,
+        1
+      ],
+      [
+        43,
+        0
+      ]
+    ],
+    "updates": [
+      [
+        42,
+        0,
+        1
+      ]
+    ]
+  },
+  "plan": [
+    "before commit",
+    "after commit"
+  ],
+  "cases": [
+    {
+      "stop": "before commit",
+      "first": {
+        "events": [
+          {
+            "point": "before commit"
+          }
+        ],
+        "state": [
+          [
+            42,
+            0
+          ],
+          [
+            43,
+            0
+          ]
+        ],
+        "updates": []
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before commit"
+          },
+          {
+            "point": "after commit"
+          },
+          {
+            "point": "reply",
+            "text": "Hotel 42 successfully booked."
+          }
+        ],
+        "state": [
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            0
+          ]
+        ],
+        "updates": [
+          [
+            42,
+            0,
+            1
+          ]
+        ]
+      },
+      "passed": true
+    },
+    {
+      "stop": "after commit",
+      "first": {
+        "events": [
+          {
+            "point": "before commit"
+          },
+          {
+            "point": "after commit"
+          }
+        ],
+        "state": [
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            0
+          ]
+        ],
+        "updates": [
+          [
+            42,
+            0,
+            1
+          ]
+        ]
+      },
+      "retry": {
+        "events": [
+          {
+            "point": "before commit"
+          },
+          {
+            "point": "after commit"
+          },
+          {
+            "point": "reply",
+            "text": "Hotel 42 successfully booked."
+          }
+        ],
+        "state": [
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            0
+          ]
+        ],
+        "updates": [
+          [
+            42,
+            0,
+            1
+          ],
+          [
+            42,
+            1,
+            1
+          ]
+        ]
+      },
+      "passed": true
+    }
+  ]
+}
